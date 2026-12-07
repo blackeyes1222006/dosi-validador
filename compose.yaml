@@ -1,0 +1,17 @@
+# Execução local: docker compose up --build  ->  http://127.0.0.1:8081
+services:
+  validador:
+    build:
+      context: .
+      args:
+        VERSAO: local
+    image: dosi-validador:local
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:8081:80"
+    healthcheck:
+      test: ["CMD", "wget", "-q", "-O", "/dev/null", "http://127.0.0.1/versao.json"]
+      interval: 10s
+      timeout: 3s
+      retries: 3
+      start_period: 5s

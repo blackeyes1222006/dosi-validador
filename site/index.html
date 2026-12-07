@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="pt-PT">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Validador de NIF e IBAN</title>
+  <link rel="stylesheet" href="estilos.css">
+  <script type="module" src="app.js"></script>
+</head>
+<body>
+  <header>
+    <h1>Validador de NIF e IBAN</h1>
+    <p id="apresentacao">Confirme o dígito de controlo de identificadores portugueses. Use apenas dados fictícios.</p>
+  </header>
+  <main>
+    <section aria-labelledby="t-nif">
+      <h2 id="t-nif">NIF</h2>
+      <form id="form-nif">
+        <label for="nif">Número de 9 dígitos</label>
+        <input id="nif" inputmode="numeric" autocomplete="off" placeholder="123456789">
+        <div class="botoes">
+          <button type="submit">Validar NIF</button>
+          <button type="button" id="gerar-nif" class="secundario">Gerar NIF fictício</button>
+        </div>
+        <p id="resultado-nif" aria-live="polite"></p>
+      </form>
+    </section>
+    <section aria-labelledby="t-iban">
+      <h2 id="t-iban">IBAN</h2>
+      <form id="form-iban">
+        <label for="iban">IBAN português</label>
+        <input id="iban" autocomplete="off" placeholder="PT50 0002 0123 1234 5678 9015 4">
+        <div class="botoes"><button type="submit">Validar IBAN</button></div>
+        <p id="resultado-iban" aria-live="polite"></p>
+      </form>
+    </section>
+    <section aria-labelledby="t-hist">
+      <h2 id="t-hist">Últimas validações</h2>
+      <ul id="historico"></ul>
+      <p id="vazio">Ainda não validou nada.</p>
+      <button type="button" id="limpar" class="secundario">Limpar histórico</button>
+    </section>
+  </main>
+  <footer><p id="versao">Versão de desenvolvimento</p></footer>
+</body>
+</html>
