@@ -2,7 +2,7 @@
 
 Aplicação web em HTML, CSS e JavaScript que valida NIF e IBAN portugueses (dados fictícios), gera NIF fictícios e guarda as últimas 10 validações. O foco do projeto é o percurso DevOps: pull request, CI, imagem no GHCR e deploy automático em VMs Alpine.
 
-**Grupo:** Nome 1 (n.º) · Nome 2 (n.º) · Nome 3 (n.º)
+**Grupo:** Maria Clara Costa (27097) · Matilde Carrilho (27105) · André Martins (27090)
 
 ## Funcionalidades
 - `site/nif.js` — validação (comprimento, prefixo, módulo 11) e gerador de NIF fictícios.
