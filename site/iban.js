@@ -23,3 +23,11 @@ export function validarIban(valor) {
   if (resto97(iban) !== 1) return { valido: false, motivo: 'Os dígitos de controlo estão incorretos.' };
   return { valido: true, motivo: 'IBAN válido.' };
 }
+
+// Gera um IBAN fictício (banco 9999)
+export function gerarIban(aleatorio = Math.random) {
+  let base = '9999';
+  while (base.length < 19) base += Math.floor(aleatorio() * 10);
+  const controloNib = String(98n - (BigInt(base + '00') % 97n)).padStart(2, '0');
+  return 'PT50' + base + controloNib;
+}
