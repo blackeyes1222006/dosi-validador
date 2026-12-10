@@ -28,6 +28,6 @@ createServer(async (pedido, resposta) => {
   } catch {
     resposta.writeHead(404).end('Página inexistente');
   }
-}).listen(8080, '127.0.0.1', () => {
-  console.log('Abra http://127.0.0.1:8080. Termine com Ctrl+C.');
+}).listen(8089, '127.0.0.1', () => {
+  console.log('Abra http://127.0.0.1:8089. Termine com Ctrl+C.');
 });
