@@ -1,5 +1,5 @@
 import { validarNif, gerarNif } from './nif.js';
-import { validarIban, formatarIban } from './iban.js';
+import { validarIban, formatarIban, gerarIban } from './iban.js';
 import { adicionarAoHistorico, limparHistorico } from './historico.js';
 
 const $ = (seletor) => document.querySelector(seletor);
@@ -43,6 +43,11 @@ $('#form-nif').addEventListener('submit', (evento) => {
 $('#gerar-nif').addEventListener('click', () => {
   $('#nif').value = gerarNif();
   mostrarResultado($('#resultado-nif'), { valido: true, motivo: 'NIF fictício gerado. Valide-o ao lado.' });
+});
+
+$('#gerar-iban').addEventListener('click', () => {
+  $('#iban').value = gerarIban();
+  mostrarResultado($('#resultado-iban'), { valido: true, motivo: 'IBAN fictício gerado. Valide-o ao lado.' });
 });
 
 $('#form-iban').addEventListener('submit', (evento) => {

@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { validarIban, formatarIban, normalizarIban } from '../site/iban.js';
+import { validarIban, formatarIban, normalizarIban, gerarIban } from '../site/iban.js';
 
 const VALIDO = 'PT50000201231234567890154';
 
@@ -26,4 +26,12 @@ test('IBAN nos limites de comprimento, país e conteúdo', () => {
 test('a formatação agrupa em blocos de 4 e normaliza', () => {
   assert.equal(formatarIban(VALIDO), 'PT50 0002 0123 1234 5678 9015 4');
   assert.equal(normalizarIban(' pt50 0002 '), 'PT500002');
+});
+
+test('o gerador produz IBAN válidos', () => {
+  for (const aleatorio of [() => 0, () => 0.999999, Math.random]) {
+    const iban = gerarIban(aleatorio);
+    assert.equal(validarIban(iban).valido, true);
+    assert.ok(iban.startsWith('PT509999'));
+  }
 });

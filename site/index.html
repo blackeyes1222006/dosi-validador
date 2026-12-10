@@ -30,7 +30,10 @@
       <form id="form-iban">
         <label for="iban">IBAN português</label>
         <input id="iban" autocomplete="off" placeholder="PT50 0002 0123 1234 5678 9015 4">
-        <div class="botoes"><button type="submit">Validar IBAN</button></div>
+        <div class="botoes">
+          <button type="submit">Validar IBAN</button>
+          <button type="button" id="gerar-iban" class="secundario">Gerar IBAN fictício</button>
+        </div>
         <p id="resultado-iban" aria-live="polite"></p>
       </form>
     </section>
