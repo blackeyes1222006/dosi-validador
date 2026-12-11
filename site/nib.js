@@ -6,7 +6,7 @@ export function normalizarNib(valor = '') {
 export function controloNib(base19) {
   let resto = 0;
   for (const d of base19 + '00') resto = (resto * 10 + Number(d)) % 97;
-  return String(97 - resto).padStart(2, '0');
+  return String(98 - resto).padStart(2, '0');
 }
 
 // Gera um NIB fictício com dígitos de controlo corretos.
