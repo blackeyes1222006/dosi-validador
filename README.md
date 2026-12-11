@@ -6,11 +6,11 @@ Aplicação web em HTML, CSS e JavaScript que valida NIF e IBAN portugueses (dad
 
 ## Funcionalidades
 - `site/nif.js` — validação (comprimento, prefixo, módulo 11) e gerador de NIF fictícios.
-- `site/iban.js` — validação de IBAN `PT` (25 caracteres, módulo 97) e formatação.
+- `site/iban.js` — validação de IBAN `PT` (25 caracteres, módulo 97), gerador e formatação.
 - `site/historico.js` — histórico com limite máximo.
 
 ## Comandos
-    npm run dev      # http://127.0.0.1:8080
+    npm run dev      # http://127.0.0.1:8089
     npm run check    # sintaxe de todos os site/*.js
     npm test         # 12 testes automáticos
     npm run build    # gera dist/ e dist/versao.json
