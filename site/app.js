@@ -1,6 +1,6 @@
 import { validarNif, gerarNif } from './nif.js';
 import { validarIban, formatarIban, gerarIban } from './iban.js';
-import { gerarNib } from './nib.js';
+import { validarNib, gerarNib } from './nib.js';
 import { adicionarAoHistorico, limparHistorico } from './historico.js';
 
 const $ = (seletor) => document.querySelector(seletor);
@@ -76,3 +76,10 @@ fetch('./versao.json', { cache: 'no-store' })
   .then((r) => { if (!r.ok) throw new Error('Versão indisponível'); return r.json(); })
   .then((v) => { $('#versao').textContent = 'Versão ' + v.commit.slice(0, 12); })
   .catch(() => { $('#versao').textContent = 'Versão de desenvolvimento'; });
+
+$('#form-nib').addEventListener('submit', (evento) => {
+  evento.preventDefault();
+  const resultado = validarNib($('#nib').value);
+  mostrarResultado($('#resultado-nib'), resultado);
+  registar('NIB', $('#nib').value.trim(), resultado);
+});

@@ -15,3 +15,26 @@ export function gerarNib(aleatorio = Math.random) {
   while (base.length < 19) base += Math.floor(aleatorio() * 10);
   return base + controloNib(base);
 }
+
+export function validarNib(valor) {
+  const limpo = normalizarNib(valor);
+
+  if (limpo.length !== 21) {
+    return { valido: false, motivo: 'O NIB deve conter exatamente 21 dígitos.' };
+  }
+
+  for (const c of limpo) {
+    if (c < '0' || c > '9') {
+      return { valido: false, motivo: 'O NIB deve conter apenas dígitos.' };
+    }
+  }
+
+  const base19 = limpo.slice(0, 19);
+  const controlo = limpo.slice(19);
+  if (controlo !== controloNib(base19)) {
+    return { valido: false, motivo: 'Dígitos de controlo inválidos.' };
+  }
+
+  return { valido: true, motivo: 'NIB válido.' };
+}
+
