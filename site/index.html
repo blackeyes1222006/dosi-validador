@@ -3,13 +3,13 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Validador de NIF e IBAN</title>
+  <title>Validador de NIF, IBAN e NIB</title>
   <link rel="stylesheet" href="estilos.css">
   <script type="module" src="app.js"></script>
 </head>
 <body>
   <header>
-    <h1>Validador de NIF e IBAN</h1>
+    <h1>Validador de NIF, IBAN e NIB</h1>
     <p id="apresentacao">Confirme o dígito de controlo de identificadores portugueses. Use apenas dados fictícios.</p>
   </header>
   <main>
@@ -34,13 +34,29 @@
         <p id="resultado-iban" aria-live="polite"></p>
       </form>
     </section>
+    
+    <section aria-labelledby="t-nib">
+      <h2 id="t-nib">NIB</h2>
+      <form id="form-nib">
+      <label for="nib">Número de 21 dígitos</label>
+      <input id="nib" inputmode="numeric" autocomplete="off" placeholder="000201231234567890154">
+      <div class="botoes">
+      <button type="button">Validar NIB</button>
+      <button type="button" id="gerar-nib" class="secundario">Gerar NIB fictício</button>
+      </div>
+      <p id="resultado-nib" aria-live="polite"></p>
+    </form>
+  </section>
+
     <section aria-labelledby="t-hist">
       <h2 id="t-hist">Últimas validações</h2>
       <ul id="historico"></ul>
       <p id="vazio">Ainda não validou nada.</p>
       <button type="button" id="limpar" class="secundario">Limpar histórico</button>
     </section>
+
   </main>
+
   <footer><p id="versao">Versão de desenvolvimento</p></footer>
 </body>
 </html>
