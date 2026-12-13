@@ -37,9 +37,11 @@ anterior=
 referencia_anterior=
 if [ -n "$contentor" ]; then
   anterior=$(docker inspect --format '{{.Image}}' "$contentor")
-  referencia_anterior=$(docker image inspect --format '{{index .RepoDigests 0}}' "$anterior")
+  referencia_anterior=$(docker image inspect --format '{{index .RepoDigests 0}}' "$anterior" 2>/dev/null || true)
+  if [ -z "$referencia_anterior" ]; then
+    referencia_anterior="$anterior"
+  fi
 fi
-
 if [ "$nova" = "$anterior" ]; then
   registar "SEM ALTERAÇÕES: a VM já executa o commit $esperada."
   exit 0
