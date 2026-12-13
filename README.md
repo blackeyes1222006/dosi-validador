@@ -13,7 +13,7 @@ Aplicação web em HTML, CSS e JavaScript que valida NIF, IBAN e NIB portugueses
 ## Comandos
     npm run dev      # http://127.0.0.1:8089
     npm run check    # sintaxe de todos os site/*.js
-    npm test         # testes automáticos (ver o total na saída do comando)
+    npm test         # 19 testes automáticos 
     npm run build    # gera dist/ e dist/versao.json
     docker compose up --build   # http://127.0.0.1:8081
 
